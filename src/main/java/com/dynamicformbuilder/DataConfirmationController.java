@@ -1,5 +1,9 @@
 package com.dynamicformbuilder;
 
+import java.util.Collection;
+import java.util.Map;
+import java.util.stream.Collectors;
+
 import javafx.application.Platform;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
@@ -38,30 +42,58 @@ public class DataConfirmationController {
     private Button viewQRCode_Button;
 
     @FXML
-    public void initialize() {
-        SceneDataStore finalizationStore = SceneDataStore.getInstance();
+public void initialize() {
+    
+    SceneDataStore store = SceneDataStore.getInstance();
 
-        TableColumn<tableDataTemplate, String> setupNameColumn = new TableColumn<>("Description");
-        setupNameColumn.setCellValueFactory(new PropertyValueFactory<>("dataName"));
-        TableColumn<tableDataTemplate, String> setupValueColumn = new TableColumn<>("Value");
-        setupValueColumn.setCellValueFactory(new PropertyValueFactory<>("dataValue"));
-        setupNameColumn.setResizable(true);
-        setupValueColumn.setResizable(true);
+    TableColumn<tableDataTemplate, String> setupNameColumn = new TableColumn<>("Description");
+    setupNameColumn.setCellValueFactory(new PropertyValueFactory<>("dataName"));
+    TableColumn<tableDataTemplate, String> setupValueColumn = new TableColumn<>("Value");
+    setupValueColumn.setCellValueFactory(new PropertyValueFactory<>("dataValue"));
+    setupNameColumn.setResizable(true);
+    setupValueColumn.setResizable(true);
 
-        ObservableList<tableDataTemplate> setupData = FXCollections.observableArrayList(
-                new tableDataTemplate("Scouter Name", stringValue(finalizationStore, "scouterName")),
-                new tableDataTemplate("Team Number", stringValue(finalizationStore, "teamNumber")),
-                new tableDataTemplate("Match Number", stringValue(finalizationStore, "matchNumber")),
-                new tableDataTemplate("Starting Color/Position", stringValue(finalizationStore, "startingColorAndPosition")),
-                new tableDataTemplate("Preloaded Coral?", yesNo(finalizationStore, "preloadedCoral"))
-        );
-        setup_TableView.getColumns().clear();
-        setup_TableView.getColumns().addAll(setupNameColumn, setupValueColumn);
-        Platform.runLater(() -> {
-            setup_TableView.setItems(setupData);
-            setup_TableView.refresh();
-        });
+    ObservableList<tableDataTemplate> setupData = FXCollections.observableArrayList();
+    Object storedForm = store.getValue(jsonPageController.FORM_KEY);
+    Object storedAnswers = store.getValue(jsonPageController.ANSWERS_KEY);
+    if (storedForm instanceof Form form && storedAnswers instanceof Map<?, ?> answers) {
+
+        for (FormPage page : form.getPages()) {
+
+            for (FormElement element : page.getElements()) {
+
+                setupData.add(new tableDataTemplate(
+                        element.getLabel(), displayValue(answers.get(element.getId()))));
+
+            }
+
+        }
+
     }
+
+    setup_TableView.getColumns().clear();
+    setup_TableView.getColumns().addAll(setupNameColumn, setupValueColumn);
+    Platform.runLater(() -> {
+
+        setup_TableView.setItems(setupData);
+        setup_TableView.refresh();
+
+    });
+
+}
+
+private static String displayValue(Object value) {
+
+    if (value == null) return "";
+    if (value instanceof Collection<?> items) {
+
+        return items.stream().map(String::valueOf).collect(Collectors.joining(", "));
+
+    }
+
+    return value.toString();
+
+}
 
     @FXML
     void backToSetupButtonClick(ActionEvent event) {

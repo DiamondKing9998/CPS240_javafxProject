@@ -61,11 +61,13 @@ public class SetupController {
     }
 
     @FXML
-    void toJsonButtonClick(ActionEvent event) {
-        setupJsonFileName.setText("[" + setupJsonSelector.getValue() + "] selected");
-        PrimaryWindow.changeWindowTitle("DynamicFormBuilder - [" + setupJsonSelector.getValue() + "] selected");
-        // WILL BE USED IN FUTURE
-        // PrimaryWindow.switchScene("JSON_PAGE_TEMPLATE.fxml");
-    }
+void toJsonButtonClick(ActionEvent event) {
+
+    setupJsonFileName.setText("[" + setupJsonSelector.getValue() + "] selected");
+    PrimaryWindow.changeWindowTitle("DynamicFormBuilder - [" + setupJsonSelector.getValue() + "] selected");
+    PrimaryWindow.switchScene("JSON_PAGE_TEMPLATE.fxml");
+    //Using now! - Malachai
+    
+}
 
 }
