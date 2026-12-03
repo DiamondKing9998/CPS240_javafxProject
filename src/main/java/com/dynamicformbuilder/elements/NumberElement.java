@@ -1,4 +1,4 @@
-package com.dynamicformbuilder;
+package com.dynamicformbuilder.elements;
 
 public class NumberElement extends FormElement {
 

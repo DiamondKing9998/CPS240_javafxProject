@@ -1,4 +1,4 @@
-package com.dynamicformbuilder;
+package com.dynamicformbuilder.elements;
 
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;

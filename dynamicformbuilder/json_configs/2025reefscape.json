@@ -1,0 +1,61 @@
+{
+  "title": "2025 Reefscape Scouting",
+  "description": "Match scouting form for the 2025 FRC game, Reefscape.",
+  "pages": [
+    {
+      "title": "Prematch",
+      "elements": [
+        { "type": "text",   "id": "scouterName", "label": "Scouter Name", "required": true, "placeholder": "Your name" },
+        { "type": "number", "id": "teamNumber",  "label": "Team Number",  "required": true, "min": 1, "max": 99999 },
+        { "type": "number", "id": "matchNumber", "label": "Match Number", "required": true, "min": 1, "max": 200 },
+        { "type": "choice", "id": "startingColorAndPosition", "label": "Starting Color and Position", "required": true,
+          "options": ["red1", "red2", "red3", "blue1", "blue2", "blue3"], "multiple": false },
+        { "type": "choice", "id": "preloadedCoral", "label": "Preloaded Coral?", "required": false,
+          "options": ["Yes", "No"], "multiple": false }
+      ]
+    },
+    {
+      "title": "Autonomous",
+      "elements": [
+        { "type": "choice", "id": "autonLeftStartingZone", "label": "Left Starting Zone?", "required": false,
+          "options": ["Yes", "No"], "multiple": false },
+        { "type": "number", "id": "autonCoralCollected", "label": "Coral Collected",    "required": false, "min": 0, "max": 99 },
+        { "type": "number", "id": "autonCoralDropped",   "label": "Coral Dropped",      "required": false, "min": 0, "max": 99 },
+        { "type": "number", "id": "autonCoralScoredL1",  "label": "Coral Scored (L1)",  "required": false, "min": 0, "max": 99 },
+        { "type": "number", "id": "autonCoralScoredL2",  "label": "Coral Scored (L2)",  "required": false, "min": 0, "max": 99 },
+        { "type": "number", "id": "autonCoralScoredL3",  "label": "Coral Scored (L3)",  "required": false, "min": 0, "max": 99 },
+        { "type": "number", "id": "autonCoralScoredL4",  "label": "Coral Scored (L4)",  "required": false, "min": 0, "max": 99 },
+        { "type": "number", "id": "autonAlgaeCollected", "label": "Algae Collected",    "required": false, "min": 0, "max": 99 },
+        { "type": "number", "id": "autonAlgaeDropped",   "label": "Algae Dropped",      "required": false, "min": 0, "max": 99 },
+        { "type": "number", "id": "autonAlgaeScored",    "label": "Algae Scored",       "required": false, "min": 0, "max": 99 },
+        { "type": "number", "id": "autonAlgaeNetted",    "label": "Algae Netted (by Robot)", "required": false, "min": 0, "max": 99 }
+      ]
+    },
+    {
+      "title": "Teleop",
+      "elements": [
+        { "type": "number", "id": "teleopCoralCollected", "label": "Coral Collected",   "required": false, "min": 0, "max": 99 },
+        { "type": "number", "id": "teleopCoralDropped",   "label": "Coral Dropped",     "required": false, "min": 0, "max": 99 },
+        { "type": "number", "id": "teleopCoralScoredL1",  "label": "Coral Scored (L1)", "required": false, "min": 0, "max": 99 },
+        { "type": "number", "id": "teleopCoralScoredL2",  "label": "Coral Scored (L2)", "required": false, "min": 0, "max": 99 },
+        { "type": "number", "id": "teleopCoralScoredL3",  "label": "Coral Scored (L3)", "required": false, "min": 0, "max": 99 },
+        { "type": "number", "id": "teleopCoralScoredL4",  "label": "Coral Scored (L4)", "required": false, "min": 0, "max": 99 },
+        { "type": "number", "id": "teleopAlgaeCollected", "label": "Algae Collected",   "required": false, "min": 0, "max": 99 },
+        { "type": "number", "id": "teleopAlgaeDropped",   "label": "Algae Dropped",     "required": false, "min": 0, "max": 99 },
+        { "type": "number", "id": "teleopAlgaeScored",    "label": "Algae Scored",      "required": false, "min": 0, "max": 99 },
+        { "type": "number", "id": "teleopAlgaeNetted",    "label": "Algae Netted (by Robot)", "required": false, "min": 0, "max": 99 }
+      ]
+    },
+    {
+      "title": "Endgame",
+      "elements": [
+        { "type": "choice", "id": "endgamePosition", "label": "Endgame Position", "required": true,
+          "options": ["None", "Park", "Shallow", "Deep"], "multiple": false },
+        { "type": "choice", "id": "playedDefense", "label": "Played Defense?", "required": false,
+          "options": ["Yes", "No"], "multiple": false },
+        { "type": "number", "id": "totalAlliancePoints", "label": "Total Alliance Points", "required": false, "min": 0, "max": 999 },
+        { "type": "text",   "id": "comments", "label": "Comments", "required": false, "placeholder": "Any comments of note?" }
+      ]
+    }
+  ]
+}

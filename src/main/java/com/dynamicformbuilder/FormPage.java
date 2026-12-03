@@ -1,5 +1,7 @@
 package com.dynamicformbuilder;
 
+import com.dynamicformbuilder.elements.FormElement;
+
 import java.util.List;
 
 /** One page of a form: a title and an ordered list of elements. */

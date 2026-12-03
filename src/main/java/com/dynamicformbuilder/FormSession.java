@@ -1,5 +1,7 @@
 package com.dynamicformbuilder;
 
+import com.dynamicformbuilder.elements.FormElement;
+
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;

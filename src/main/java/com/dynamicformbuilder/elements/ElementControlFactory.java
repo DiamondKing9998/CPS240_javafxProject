@@ -1,4 +1,4 @@
-package com.dynamicformbuilder;
+package com.dynamicformbuilder.elements;
 
 import java.util.LinkedHashMap;
 import java.util.Map;

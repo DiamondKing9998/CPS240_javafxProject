@@ -1,4 +1,10 @@
-package com.dynamicformbuilder;
+package com.dynamicformbuilder.controllers;
+
+import com.dynamicformbuilder.Form;
+import com.dynamicformbuilder.FormPage;
+import com.dynamicformbuilder.PrimaryWindow;
+import com.dynamicformbuilder.SceneDataStore;
+import com.dynamicformbuilder.elements.FormElement;
 
 import java.util.Collection;
 import java.util.Map;

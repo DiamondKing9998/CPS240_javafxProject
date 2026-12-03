@@ -1,10 +1,13 @@
-package com.dynamicformbuilder;
+package com.dynamicformbuilder.controllers;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.stream.Stream;
+
+import com.dynamicformbuilder.PrimaryWindow;
+import com.dynamicformbuilder.SceneDataStore;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -38,7 +41,9 @@ public class SetupController {
                     .filter(path -> path.toString().toLowerCase().endsWith(".json"))
                         .toList();
         } catch (IOException e) {
-            e.printStackTrace();
+            // No config folder: offer no files; the form page falls back to the sample form
+            System.err.println("Could not list JSON configs in " + jsonDirectory + ": " + e);
+            pathJsonFiles = List.of();
         }
 
         stringJsonFiles = new String[pathJsonFiles.size()];
@@ -63,8 +68,14 @@ public class SetupController {
     @FXML
 void toJsonButtonClick(ActionEvent event) {
 
-    setupJsonFileName.setText("[" + setupJsonSelector.getValue() + "] selected");
-    PrimaryWindow.changeWindowTitle("DynamicFormBuilder - [" + setupJsonSelector.getValue() + "] selected");
+    String selected = setupJsonSelector.getValue();
+
+    // Hand the chosen file to the form page; null means "no config", which shows the sample form
+    Path selectedPath = (selected == null) ? null : jsonDirectory.resolve(selected);
+    SceneDataStore.getInstance().setValue(jsonPageController.SELECTED_JSON_KEY, selectedPath);
+
+    PrimaryWindow.changeWindowTitle("DynamicFormBuilder - ["
+            + (selected == null ? "Sample Form" : selected) + "] selected");
     PrimaryWindow.switchScene("JSON_PAGE_TEMPLATE.fxml");
     //Using now! - Malachai
     

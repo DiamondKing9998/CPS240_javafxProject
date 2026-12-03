@@ -1,4 +1,7 @@
-package com.dynamicformbuilder;
+package com.dynamicformbuilder.controllers;
+
+import com.dynamicformbuilder.PrimaryWindow;
+import com.dynamicformbuilder.SceneDataStore;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

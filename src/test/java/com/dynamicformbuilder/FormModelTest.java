@@ -1,5 +1,9 @@
 package com.dynamicformbuilder;
 
+import com.dynamicformbuilder.elements.ChoiceElement;
+import com.dynamicformbuilder.elements.NumberElement;
+import com.dynamicformbuilder.elements.TextElement;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.List;

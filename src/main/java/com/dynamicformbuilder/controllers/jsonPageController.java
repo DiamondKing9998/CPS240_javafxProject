@@ -1,8 +1,22 @@
-package com.dynamicformbuilder;
+package com.dynamicformbuilder.controllers;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+
+import com.dynamicformbuilder.Form;
+import com.dynamicformbuilder.FormPage;
+import com.dynamicformbuilder.FormSession;
+import com.dynamicformbuilder.PrimaryWindow;
+import com.dynamicformbuilder.SampleForm;
+import com.dynamicformbuilder.SceneDataStore;
+import com.dynamicformbuilder.jsonParser;
+import com.dynamicformbuilder.elements.ElementControlFactory;
+import com.dynamicformbuilder.elements.ElementRow;
+import com.dynamicformbuilder.elements.FormElement;
 
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -18,6 +32,7 @@ public class jsonPageController {
 
     public static final String FORM_KEY = "currentForm";
     public static final String ANSWERS_KEY = "currentAnswers";
+    public static final String SELECTED_JSON_KEY = "selectedJsonPath";
 
     @FXML private Label jsonFormName;
     @FXML private ScrollPane formScrollPane;
@@ -32,12 +47,45 @@ public class jsonPageController {
     @FXML
     public void initialize() {
 
-        Object stored = SceneDataStore.getInstance().getValue(FORM_KEY);
-        Form form = (stored instanceof Form f) ? f : SampleForm.create();
+        Form form = loadSelectedForm();
 
         session = new FormSession(form);
         jsonFormName.setText(form.getTitle());
         showPage();
+
+    }
+
+    /**
+     * Loads the JSON config chosen on the setup page. Falls back to the sample form
+     * when no file was chosen, the file is missing, or the file is empty.
+     */
+    private Form loadSelectedForm() {
+
+        Object stored = SceneDataStore.getInstance().getValue(SELECTED_JSON_KEY);
+        if (!(stored instanceof Path path) || !Files.isRegularFile(path)) {
+
+            return SampleForm.create();
+
+        }
+
+        try {
+
+            if (Files.readString(path).isBlank()) {
+
+                return SampleForm.create();
+
+            }
+
+            return jsonParser.parse(path);
+
+        }
+
+        catch (IOException | IllegalArgumentException e) {
+
+            System.err.println("Could not load " + path.getFileName() + ", showing sample form: " + e.getMessage());
+            return SampleForm.create();
+
+        }
 
     }
 

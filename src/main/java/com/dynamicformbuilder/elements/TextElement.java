@@ -1,4 +1,4 @@
-package com.dynamicformbuilder;
+package com.dynamicformbuilder.elements;
 
 /** A free-text entry field. */
 public class TextElement extends FormElement {
