@@ -59,6 +59,38 @@ Use `2025reefscape.json` for most tests; it has 4 pages (Prematch, Autonomous, T
 | 19 | Clear saved QR codes | On the QR Code page, click **Clear QR Codes Internal Directory**. | All PNGs in `dynamicformbuilder/qr_codes/` are deleted; the app keeps running. |
 | 20 | Explore | Try anything else: odd input, fast clicking, very long text, a config file you edit yourself. | No crashes. Report anything confusing or unexpected. |
 
+### Editing the config file (dynamic changes)
+
+These tests check that the form really is built from the JSON file: a change to the file should show up in the app with no code changes.
+
+**Before you start:** make a copy of `dynamicformbuilder/json_configs/2025reefscape.json` so you can restore it afterwards. Open the file in any text editor (Notepad, VS Code). After each edit, save the file, then close and restart the app and load `2025reefscape.json` again. Run one test at a time and undo it before the next. [CONFIG_FORMAT.md](dynamicformbuilder/json_configs/CONFIG_FORMAT.md) explains every key.
+
+| # | Change to make in `2025reefscape.json` | Expected results after reloading |
+| --- | --- | --- |
+| 21 | Change the top-level `"title"` to `"My Test Form"` and the `"description"` to any sentence. | The new title shows at the top of every page; the new description shows on page 1 only. |
+| 22 | Change the `"label"` of `scouterName` from `"Scouter Name"` to `"Your Name"`. | The field on Prematch now reads "Your Name", and the confirmation table uses the new label. |
+| 23 | Change `matchNumber`'s `"max"` from `200` to `50`. | Entering `60` now gives "Enter a number from 1 to 50."; `50` is accepted. |
+| 24 | Change `scouterName`'s `"required"` from `true` to `false`. | You can leave Scouter Name empty and still click **Next**. |
+| 25 | Add `"Climb"` to the end of `endgamePosition`'s `"options"` list. | "Climb" appears as a fifth choice in the Endgame Position dropdown. |
+| 26 | Change `endgamePosition`'s `"multiple"` from `false` to `true`. | Endgame Position shows as checkboxes instead of a dropdown, and you can tick more than one. |
+| 27 | Add a new field to the Prematch `"elements"` list, e.g. `{ "type": "text", "id": "eventName", "label": "Event Name", "required": true }` (mind the commas between entries). | "Event Name" appears on Prematch in the position you added it, is required, and shows in the confirmation table. |
+| 28 | Add a new page at the end of `"pages"`, e.g. `{ "title": "Extra", "elements": [ { "type": "number", "id": "extraScore", "label": "Extra Score", "min": 0, "max": 10 } ] }`. | The page counter reads "Page 1 of 5", and "Extra" is the last page, with the **Finish** button. |
+| 29 | Delete the whole Teleop page (its `{ ... }` block and the comma after it). | The form has 3 pages (Prematch, Autonomous, Endgame) and Teleop fields are gone from the confirmation table. |
+| 30 | Move the Endgame page above the Autonomous page. | Pages appear in the new order. |
+
+**Invalid edits.** The app should not crash on a broken file. In every case below it opens the built-in Sample Scouting Form instead, and the terminal prints a line starting `Could not load 2025reefscape.json` with the reason.
+
+For field-level errors the reason starts with the field's position, e.g. `Page 1, element 3:`.
+
+| # | Change to make in `2025reefscape.json` | Expected reason printed in the terminal |
+| --- | --- | --- |
+| 31 | Add a trailing comma after the last field on a page, or delete a closing `}`. | A JSON parsing error. |
+| 32 | Change `scouterName`'s `"type"` to `"date"`. | `Page 1, element 1: Unknown element type "date"`. |
+| 33 | Set `matchNumber`'s `"min"` to `300` (greater than its `max` of 200). | `Page 1, element 3: min (300.0) cannot be greater than max (200.0)`. |
+| 34 | Change `matchNumber`'s `"max"` to the text `"ten"`. | `Page 1, element 3: "max" must be a number`. |
+| 35 | Delete `scouterName`'s `"id"` or set it to `""`. | `Page 1, element 1: A form element needs a non-empty id`. |
+| 36 | Replace the `"pages"` list with an empty list `[]`. | `A form needs at least one page`. |
+
 ### Reporting feedback
 
 For each problem, tell us three things:

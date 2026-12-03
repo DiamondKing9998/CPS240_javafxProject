@@ -54,7 +54,7 @@ public class SetupController {
 
         //Modify anything not directly modifiable in SceneBuilder
         setupJsonSelector.getItems().addAll(stringJsonFiles);
-        setupJsonSelector.setStyle("-fx-font-family: 'Berlin Sans FB'; -fx-font-size: 12px; -fx-font-weight: regular;");
+        setupJsonSelector.setStyle("-fx-font-family: 'Berlin Sans FB'; -fx-font-size: 12px; -fx-font-weight: normal;");
 
 
         // Restore any saved data
