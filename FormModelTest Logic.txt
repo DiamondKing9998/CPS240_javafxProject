@@ -1,0 +1,19 @@
+requiredTextRejectsBlank - a required TextElement rejects null and a string of only spaces, and accepts something like "Bob".
+
+optionalElementAllowsEmpty - an optional text field accepts an empty answer. It's the opposite case of the first test, which makes sure "required" is the only thing forcing an answer.
+
+numberChecksRangeAndFormat - for a Team Number limited from 1 to 99999:
+
+"254" and the number 3.0 pass.
+
+"0" is rejected because it's below the minimum.
+
+"abc" is rejected because it isn't a number.
+
+An empty value is rejected because the field is required.
+
+choiceChecksOptions - a single-choice question accepts "A" but rejects "Z" (because its not an option) and rejects a list of answers. A multi-select question accepts a list of valid options, accepts an empty list when optional, and rejects a list that includes an option that doesn't exist.
+
+invalidConstructionIsRejected - you can't build broken objects. The test expects an exception for a form with no pages, an element with a blank id, and a number range with min greater than max. This catches a bad JSON early.
+
+sampleFormHasThreePages - Sanity check that the test form has 3 pages.
